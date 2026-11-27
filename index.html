@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Raj — Product Manager</title>
+<meta name="description" content="Ankit Raj — aspiring Product Manager. Physicist turned PM building data-driven products that ship. IIT Kharagpur · product discovery, MVP delivery, analytics instrumentation.">
+<meta name="theme-color" content="#E7E6E3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ankit Raj — Product Manager">
+<meta property="og:description" content="Physicist turned PM building data-driven products that ship. IIT Kharagpur · 3 PM internships.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ankit Raj — Product Manager">
+<meta name="twitter:description" content="Physicist turned PM building data-driven products that ship.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23121211'/%3E%3Crect%20x='11'%20y='6'%20width='6'%20height='20'%20fill='%23E2533C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#E7E6E3;color:#121211;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#121211;text-decoration:none}
+a:hover{color:#E2533C}
+
+/* ---- animations (from design reference) ---- */
+@keyframes wobA{0%,100%{transform:translate(-2%,-12%) skewX(-14deg) scaleY(.55)}50%{transform:translate(2%,-8%) skewX(10deg) scaleY(.7)}}
+@keyframes wobB{0%,100%{transform:translate(3%,10%) skewX(12deg) scaleY(.5)}50%{transform:translate(-2%,14%) skewX(-10deg) scaleY(.65)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes barIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fan0{from{transform:translateX(-50%) rotate(0deg) translateY(120px);opacity:0}to{transform:translateX(-50%) rotate(-38deg)}}
+@keyframes fan1{from{transform:translateX(-50%) rotate(0deg) translateY(120px);opacity:0}to{transform:translateX(-50%) rotate(-19deg)}}
+@keyframes fan2{from{transform:translateX(-50%) rotate(0deg) translateY(120px);opacity:0}to{transform:translateX(-50%) rotate(0deg)}}
+@keyframes fan3{from{transform:translateX(-50%) rotate(0deg) translateY(120px);opacity:0}to{transform:translateX(-50%) rotate(19deg)}}
+@keyframes fan4{from{transform:translateX(-50%) rotate(0deg) translateY(120px);opacity:0}to{transform:translateX(-50%) rotate(38deg)}}
+
+/* ---- hover states (converted from the reference's style-hover) ---- */
+.pill-talk{transition:background .2s,color .2s}
+.pill-talk:hover{background:#E2533C;color:#121211}
+.btn-accent:hover{transform:translateY(-2px);color:#121211}
+.btn-outline:hover{border-color:#F3F2EF;color:#F3F2EF}
+.fan-card:hover{transform:translateY(-18px)}
+.exp-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.08)}
+.proj-card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:#E2533C}
+.proj-card.alt:hover{transform:translateY(-6px) rotate(.6deg);border-color:#E2533C}
+.proj-dashed:hover{border-color:#E2533C}
+.chip:hover{background:#121211;color:#F3F2EF;border-color:#121211;transform:translateY(-2px) rotate(-2deg)}
+
+/* ---- responsive grids (replace the reference's JS-computed columns) ---- */
+.metrics-grid{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#33322F;border:1px solid #33322F;border-radius:20px;overflow:hidden}
+@media(max-width:1100px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.metrics-grid{grid-template-columns:minmax(0,1fr)}}
+.split-even{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media(max-width:900px){.split-even,.split{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- nav responsive (replace desktop/mobile sc-if) ---- */
+.nav-desktop{display:flex;align-items:center;gap:28px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.nav-mobile{display:none}
+.nav-menu{display:none}
+@media(max-width:900px){.nav-desktop{display:none}.nav-mobile{display:block}.nav-menu.open{display:flex}}
+
+/* ---- on-brand image placeholders (until real exports are dropped in) ---- */
+.img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.img-ph .gl{font-size:22px;opacity:.55}
+.img-ph.light{background:repeating-linear-gradient(45deg,#F0EFEC,#F0EFEC 11px,#E9E8E4 11px,#E9E8E4 22px);color:#8A8781}
+.img-ph.dark{background:repeating-linear-gradient(45deg,#201F1D,#201F1D 11px,#191917 11px,#191917 22px);color:#6E6B66}
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:#E7E6E3;overflow-x:hidden">
+
+<nav style="position:sticky;top:0;z-index:50;background:rgba(231,230,227,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(18,18,17,.08)">
+  <div style="max-width:1280px;margin:0 auto;padding:16px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:17px;letter-spacing:-.01em;text-transform:uppercase">
+      <span style="width:12px;height:22px;background:#E2533C;display:block"></span>Ankit Raj
+    </a>
+    <div class="nav-desktop">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#contact" class="pill-talk" style="background:#121211;color:#F3F2EF;padding:11px 18px;border-radius:999px;font-weight:500;white-space:nowrap">Let's talk ↗</a>
+    </div>
+    <button class="nav-mobile" id="menuBtn" style="background:#121211;color:#F3F2EF;border:0;border-radius:999px;height:44px;padding:0 18px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer">Menu</button>
+  </div>
+  <div class="nav-menu" id="navMenu" style="flex-direction:column;gap:4px;padding:8px 20px 24px;font-weight:800;font-stretch:125%;font-size:28px;text-transform:uppercase">
+    <a href="#about" style="padding:8px 0">About</a><a href="#experience" style="padding:8px 0">Experience</a><a href="#projects" style="padding:8px 0">Projects</a><a href="#leadership" style="padding:8px 0">Leadership</a><a href="#skills" style="padding:8px 0">Skills</a><a href="#contact" style="padding:8px 0;color:#E2533C">Contact</a>
+  </div>
+</nav>
+
+<header id="top" style="position:relative">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(32px,5vw,56px) clamp(20px,4vw,40px) 0;min-height:clamp(380px,46vw,560px);display:flex;flex-direction:column;justify-content:space-between">
+    <div style="position:absolute;top:24px;left:clamp(8px,2vw,20px);font-family:'JetBrains Mono',monospace;color:#8A8781">+</div>
+    <div style="position:absolute;top:24px;right:clamp(8px,2vw,20px);font-family:'JetBrains Mono',monospace;color:#8A8781">+</div>
+    <div style="position:absolute;top:50%;left:clamp(6px,1.5vw,16px);font-size:12px">▶</div>
+    <div style="position:absolute;top:50%;right:clamp(6px,1.5vw,16px);font-size:12px">◀</div>
+
+    <div style="position:absolute;left:50%;top:0;bottom:24px;width:clamp(90px,13vw,170px);margin-left:calc(clamp(90px,13vw,170px) / -2);background:#E2533C;transform-origin:top;animation:barIn 1s cubic-bezier(.7,0,.2,1) both"></div>
+
+    <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+      <div style="font-weight:800;font-stretch:125%;font-size:clamp(16px,2vw,24px);line-height:1;text-transform:uppercase;animation:rise .8s .2s both">Welcome<br>to my</div>
+      <div style="width:40px;height:40px;border:2.5px solid #121211;border-radius:50%;display:grid;place-items:center;animation:spin 12s linear infinite"><div style="width:12px;height:12px;background:#121211;border-radius:50%"></div></div>
+    </div>
+
+    <div style="position:relative;text-align:center;font-weight:900;font-stretch:125%;font-size:clamp(40px,10.2vw,136px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;padding:24px 0">
+      <div aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center;color:transparent;-webkit-text-stroke:1.5px #121211;animation:wobA 4.5s ease-in-out infinite">Portfolio</div>
+      <div aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center;color:transparent;-webkit-text-stroke:1.5px #121211;animation:wobB 5.2s ease-in-out infinite">Portfolio</div>
+      <h1 style="position:relative;margin:0;font:inherit;animation:rise 1s .35s both">Portfolio</h1>
+    </div>
+
+    <div style="position:relative;display:flex;justify-content:space-between;gap:16px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding-bottom:40px">
+      <span>Ankit Raj</span><span>Product Manager</span>
+    </div>
+  </div>
+
+  <div style="position:relative;height:clamp(320px,40vw,520px);overflow:hidden">
+    <div style="position:absolute;left:50%;bottom:calc(clamp(240px,34vw,460px) / -2);width:clamp(240px,34vw,460px);height:clamp(240px,34vw,460px);margin-left:calc(clamp(240px,34vw,460px) / -2);border-radius:50%;background:#EDECE9;box-shadow:0 -20px 60px rgba(0,0,0,.06)">
+      <svg viewBox="0 0 200 200" style="position:absolute;inset:6%;width:88%;height:88%;animation:spin 40s linear infinite">
+        <defs><path id="ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path></defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#B9B6B0" stroke-dasharray="2 4"></circle>
+        <text font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3" fill="#9A968F"><textPath href="#ring">PRODUCT · PORTFOLIO · PRODUCT · PORTFOLIO · PRODUCT · PORTFOLIO ·</textPath></text>
+      </svg>
+    </div>
+
+    <div id="fan" style="position:absolute;inset:0;transform-origin:50% 160%;transition:transform .2s linear">
+      <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan0 1.2s .5s cubic-bezier(.2,.8,.2,1) both">
+        <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#121211;color:#F3F2EF;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.25);transition:transform .35s">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">HFT-SimLab</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:clamp(28px,3.6vw,48px);line-height:.9;color:#E2533C">8.6M</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase">events / sec</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan1 1.2s .6s cubic-bezier(.2,.8,.2,1) both">
+        <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#E2533C;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.2);transition:transform .35s">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">LetsLance</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:clamp(28px,3.6vw,48px);line-height:.9">−22%</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase">drop-off</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan2 1.2s .7s cubic-bezier(.2,.8,.2,1) both;z-index:2">
+        <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#F6F5F2;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.2);transition:transform .35s">
+          <div class="img-ph light"><span class="gl">◦</span>Your portrait</div>
+        </div>
+      </div>
+      <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan3 1.2s .8s cubic-bezier(.2,.8,.2,1) both">
+        <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#F6F5F2;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.18);transition:transform .35s">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Urban Mobility</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:clamp(26px,3.4vw,44px);line-height:.9">R=<br>0.994</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase">demand forecast</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan4 1.2s .9s cubic-bezier(.2,.8,.2,1) both">
+        <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#121211;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);transition:transform .35s">
+          <div class="img-ph dark"><span class="gl">◦</span>Butter — cover</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" style="position:absolute;left:50%;bottom:clamp(20px,4vw,48px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-stretch:125%;font-size:clamp(18px,2vw,26px);animation:bob 2.4s ease-in-out infinite">
+      <span style="font-size:12px">▲</span>ME
+    </a>
+  </div>
+</header>
+
+<section style="background:#121211;color:#F3F2EF">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,40px)">
+    <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
+      <h2 style="margin:0;font-weight:800;font-stretch:112%;font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance">Aspiring Product Manager · Building data-driven products that ship.</h2>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#B8B5AF">IIT Kharagpur · Physics (Hons.) · 3 PM internships</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#projects" class="btn-accent" style="height:48px;padding:0 24px;border-radius:999px;background:#E2533C;color:#121211;display:flex;align-items:center;white-space:nowrap;font-weight:600;font-size:15px;transition:transform .2s">View Projects →</a>
+          <a href="#" class="btn-outline" style="height:48px;padding:0 24px;border-radius:999px;border:1px solid #5A5853;color:#F3F2EF;display:flex;align-items:center;white-space:nowrap;font-weight:600;font-size:15px;transition:all .2s">Download Resume ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div data-reveal="1" style="background:#121211;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:900;font-stretch:125%;font-size:clamp(44px,5vw,64px);line-height:1;color:#E2533C"><span data-count="25">25</span>+</div>
+        <div style="font-size:15px;color:#CFCCC6">user interviews driving discovery</div>
+      </div>
+      <div data-reveal="1" style="background:#121211;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:900;font-stretch:125%;font-size:clamp(44px,5vw,64px);line-height:1;color:#E2533C"><span data-count="15">15</span>%</div>
+        <div style="font-size:15px;color:#CFCCC6">MVP shipped ahead of schedule</div>
+      </div>
+      <div data-reveal="1" style="background:#121211;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:900;font-stretch:125%;font-size:clamp(44px,5vw,64px);line-height:1;color:#E2533C">−<span data-count="22">22</span>%</div>
+        <div style="font-size:15px;color:#CFCCC6">drop-off reduction via analytics + A/B tests</div>
+      </div>
+      <div data-reveal="1" style="background:#121211;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:900;font-stretch:125%;font-size:clamp(44px,5vw,64px);line-height:1;color:#E2533C"><span data-count="8.6">8.6</span>M</div>
+        <div style="font-size:15px;color:#CFCCC6">events/sec order-book engine</div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid #33322F;overflow:hidden;padding:18px 0">
+    <div style="display:flex;width:max-content;gap:40px;font-weight:800;font-stretch:125%;font-size:clamp(20px,2.4vw,30px);text-transform:uppercase;white-space:nowrap;animation:marq 28s linear infinite">
+      <span>Discovery</span><span style="color:#E2533C">✦</span><span>PRDs</span><span style="color:#E2533C">✦</span><span>MVP Delivery</span><span style="color:#E2533C">✦</span><span>Analytics</span><span style="color:#E2533C">✦</span><span>A/B Testing</span><span style="color:#E2533C">✦</span><span>Roadmapping</span><span style="color:#E2533C">✦</span>
+      <span>Discovery</span><span style="color:#E2533C">✦</span><span>PRDs</span><span style="color:#E2533C">✦</span><span>MVP Delivery</span><span style="color:#E2533C">✦</span><span>Analytics</span><span style="color:#E2533C">✦</span><span>A/B Testing</span><span style="color:#E2533C">✦</span><span>Roadmapping</span><span style="color:#E2533C">✦</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="scroll-margin-top:72px">
+  <div class="split-even" style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,40px);gap:clamp(40px,6vw,80px)">
+    <div data-reveal="1" style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">01 — About</span>
+      <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(36px,4.8vw,64px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em">Physicist<br>turned<br><span style="color:#E2533C">PM</span></h2>
+    </div>
+    <p data-reveal="1" style="margin:0;align-self:end;font-size:clamp(20px,2.2vw,28px);line-height:1.4;font-weight:400;text-wrap:pretty;min-width:0">I'm a physicist who turned analytical rigor into product work — <strong style="font-weight:700">product discovery</strong>, <strong style="font-weight:700">MVP delivery</strong> and <strong style="font-weight:700">analytics instrumentation</strong>. I like turning ambiguous problems into measurable bets, then shipping them with engineering and design.</p>
+  </div>
+</section>
+
+<section id="experience" style="scroll-margin-top:72px;border-top:1px solid rgba(18,18,17,.12)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,40px)">
+    <div data-reveal="1" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(40px,5vw,64px)">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">02 — Experience</span>
+        <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(36px,5.5vw,76px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em">Internships</h2>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;color:#5E5B56">3 roles · 2025—2026</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <article data-reveal="1" class="exp-card split" style="background:#F4F3F0;border-radius:24px;padding:clamp(24px,3vw,40px);gap:clamp(28px,4vw,56px);transition:transform .3s,box-shadow .3s">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5E5B56">Jul'26 — Sep'26 · Noida</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:112%;font-size:clamp(22px,2.3vw,30px);line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere">LetsLance</h3>
+          <span style="font-size:17px">Product Intern</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:44px;color:#E2533C;margin-top:8px">−22%</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5;min-width:0">
+          <p style="margin:0;color:#5E5B56">Owned end-to-end MVP delivery, product discovery &amp; analytics instrumentation.</p>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Authored PRDs, led cross-functional Agile sprints, shipped MVP <strong style="color:#E2533C">15% ahead of schedule</strong>.</span></div>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Ran <strong style="color:#E2533C">25+ user interviews</strong> + competitor analysis, secured <strong>Phase 2 contract</strong>.</span></div>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Instrumented Mixpanel analytics + A/B tests, cut drop-off <strong style="color:#E2533C">22%</strong>.</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="exp-card split" style="background:#F4F3F0;border-radius:24px;padding:clamp(24px,3vw,40px);gap:clamp(28px,4vw,56px);transition:transform .3s,box-shadow .3s">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5E5B56">May'25 — Jul'25 · Remote</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:112%;font-size:clamp(22px,2.3vw,30px);line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere">PawsPalConnect</h3>
+          <span style="font-size:17px">Intern · PAWID Platform</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:44px;color:#E2533C;margin-top:8px">2,400+</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5;min-width:0">
+          <p style="margin:0;color:#5E5B56">Scaled digital pet-identity onboarding, OCR health-record pipelines, AI safety guardrails.</p>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Cut profile-to-verification churn <strong style="color:#E2533C">18%</strong>.</span></div>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Shipped VetOS workflow — <strong style="color:#E2533C">2,400+ vets</strong> sign records in <strong style="color:#E2533C">under 60s</strong>.</span></div>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Defined safety guardrails for BharatPetGPT + OCR pipeline, <strong style="color:#E2533C">14% lift</strong> in paid consultation conversion.</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="exp-card split" style="background:#F4F3F0;border-radius:24px;padding:clamp(24px,3vw,40px);gap:clamp(28px,4vw,56px);transition:transform .3s,box-shadow .3s">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5E5B56">Jun'26 — Jul'26 · IIT Kharagpur</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:112%;font-size:clamp(22px,2.3vw,30px);line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere">SRIC</h3>
+          <span style="font-size:17px">Summer Research Intern</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5;min-width:0">
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Root-cause data analysis on <strong>thermal-shock / mixing failures</strong>.</span></div>
+          <div style="display:flex;gap:12px"><span style="flex:none;width:7px;height:7px;background:#E2533C;margin-top:9px"></span><span>Built layered casting protocols &amp; SOPs for <strong>void-free microneedle yields</strong>.</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="scroll-margin-top:72px;background:#121211;color:#F3F2EF">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,40px)">
+    <div data-reveal="1" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(40px,5vw,64px)">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF">03 — Projects</span>
+        <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(36px,5.5vw,76px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em">Selected<br><span style="color:#E2533C">Work</span></h2>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;color:#B8B5AF;max-width:300px">Drop Figma exports onto each cover</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px">
+      <article data-reveal="1" class="proj-card" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>HFT-SimLab — frame</div></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Market simulator · Rust</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">HFT-SimLab</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>Limit-order-book engine at <strong style="color:#F3F2EF">8.6M events/sec</strong> on a <strong style="color:#F3F2EF">1.7GB</strong> dataset.</span>
+            <span>Verified across <strong style="color:#F3F2EF">26.6M events</strong>, <strong style="color:#F3F2EF">33 test suites</strong>.</span>
+            <span>Replay, latency and market-impact modules.</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="proj-card alt" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Urban Mobility — frame</div></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Forecasting · ML</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Urban Mobility Forecasting</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>Grid-level taxi-demand models (RF, XGBoost, LSTM): <strong style="color:#F3F2EF">R=0.994</strong>, <strong style="color:#F3F2EF">RMSE=8.54</strong>.</span>
+            <span>Stress-testing framework exposing <strong style="color:#F3F2EF">+106%</strong> peak-demand errors.</span>
+            <span>Custom spatio-temporal GCN in PyTorch.</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="proj-card" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Butter — frame</div></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">AI scoring engine</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Butter</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>NLP pipeline → semantic embeddings → <strong style="color:#F3F2EF">psychometric traits</strong>.</span>
+            <span>Multi-provider LLM feature extraction with hierarchical scoring.</span>
+            <span><strong style="color:#F3F2EF">PostHog</strong> product analytics.</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="proj-card alt" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Drippit — frame</div></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>Swipe-based product discovery with a <strong style="color:#F3F2EF">nearest-neighbor AI search</strong> service.</span>
+            <span>Implicit-feedback modeling from swipe interactions.</span>
+            <span>Split transactional / recommendation architecture.</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="proj-card" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Perovskite thesis — frame</div></div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Bachelor thesis</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Perovskite Solar Cell Converter</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>Optimized power-converter architecture.</span>
+            <span>Steady-state + transient analysis.</span>
+            <span>System-level modeling in <strong style="color:#F3F2EF">MATLAB/Simulink</strong>.</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="1" class="proj-dashed" style="border:1.5px dashed #4A4844;border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:320px;transition:border-color .3s">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF">Up next</span>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span style="width:56px;height:56px;border-radius:50%;background:#E2533C;color:#121211;display:grid;place-items:center;font-size:28px;animation:spin 10s linear infinite">✦</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Currently building</h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" style="scroll-margin-top:72px">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,40px)">
+    <div data-reveal="1" style="display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(40px,5vw,64px)">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">04 — Leadership</span>
+      <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(36px,5.5vw,76px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em">Positions of<br>responsibility</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
+      <article data-reveal="1" style="background:#E2533C;border-radius:24px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Apr'25 — Jul'26 · IIT Kharagpur</span>
+        <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-transform:uppercase">Student Coordinator, SPIC MACAY</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:32px">
+          <div><div style="font-weight:900;font-stretch:125%;font-size:48px;line-height:1">25L+</div><div style="font-size:14px">sponsorships raised</div></div>
+          <div><div style="font-weight:900;font-stretch:125%;font-size:48px;line-height:1">60</div><div style="font-size:14px">member ops team</div></div>
+          <div><div style="font-weight:900;font-stretch:125%;font-size:48px;line-height:1">3000+</div><div style="font-size:14px">participants</div></div>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.5">Directed operations for an international convention.</p>
+      </article>
+      <article data-reveal="1" style="background:#F4F3F0;border-radius:24px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5E5B56">Jul'25 — Present · IIT Kharagpur</span>
+        <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:clamp(24px,2.6vw,32px);line-height:1.05;text-transform:uppercase">Senior Executive, Innovation &amp; Incubation Cell</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:32px">
+          <div><div style="font-weight:900;font-stretch:125%;font-size:48px;line-height:1;color:#E2533C">40</div><div style="font-size:14px">member team</div></div>
+          <div><div style="font-weight:900;font-stretch:125%;font-size:48px;line-height:1;color:#E2533C">15</div><div style="font-size:14px">member team</div></div>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.5">Drove startup initiatives (VibeBuild hackathon) and investor networking with Grad Capital and Titan Capital.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="scroll-margin-top:72px;border-top:1px solid rgba(18,18,17,.12)">
+  <div class="split" style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,40px);gap:48px">
+    <div data-reveal="1" style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">05 — Skills</span>
+      <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(36px,5.5vw,76px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em">Toolkit</h2>
+      <div style="margin-top:32px;border-top:1px solid #121211;padding-top:20px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">Education</span>
+        <span style="font-weight:800;font-stretch:118%;font-size:22px;text-transform:uppercase">IIT Kharagpur</span>
+        <span style="font-size:16px">B.S. (Hons.) Physics · 2027</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:32px;min-width:0">
+      <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">Product</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">PRDs</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Agile</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">A/B testing</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">User research</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Roadmapping</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Analytics instrumentation</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">Languages</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">C++</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">C</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Python</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">SQL</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">ML / AI</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Machine Learning</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Deep Learning</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">NLP</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">LLMs</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Generative AI</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Agentic AI</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Transformers</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5B56">Tools</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Pandas</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">NumPy</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">PyTorch</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">TensorFlow</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Hugging Face</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">LangChain</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">LangGraph</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">FastAPI</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Scikit-Learn</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">PowerBI</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Mixpanel</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">PostHog</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Git</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">Docker</span>
+          <span class="chip" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(18,18,17,.22);font-size:14px;font-weight:500;transition:all .2s;cursor:default">AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" style="scroll-margin-top:72px;background:#121211;color:#F3F2EF;position:relative;overflow:hidden">
+  <div style="position:absolute;right:clamp(-120px,-6vw,-40px);top:-40px;bottom:-40px;width:clamp(120px,18vw,240px);background:#E2533C;transform:rotate(8deg)"></div>
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,12vw,160px) clamp(20px,4vw,40px) 40px;display:flex;flex-direction:column;gap:clamp(48px,7vw,96px)">
+    <div data-reveal="1" style="display:flex;flex-direction:column;gap:32px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF">06 — Contact</span>
+      <h2 style="margin:0;font-weight:900;font-stretch:125%;font-size:clamp(44px,9vw,128px);line-height:.88;text-transform:uppercase;letter-spacing:-.03em">Let's build<br>something</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="mailto:hello@ankitraj.com" class="btn-accent" style="height:56px;padding:0 28px;border-radius:999px;background:#E2533C;color:#121211;display:flex;align-items:center;white-space:nowrap;font-weight:600;font-size:16px;transition:transform .2s">Email me ↗</a>
+        <a href="#" class="btn-outline" style="height:56px;padding:0 28px;border-radius:999px;border:1px solid #5A5853;color:#F3F2EF;display:flex;align-items:center;white-space:nowrap;font-weight:600;font-size:16px;transition:all .2s">Download Resume ↓</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;border-top:1px solid #33322F;padding-top:24px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em">
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <a href="#" style="color:#F3F2EF">LinkedIn</a>
+        <a href="#" style="color:#F3F2EF">GitHub</a>
+        <a href="#" style="color:#F3F2EF">Resume</a>
+      </div>
+      <span style="color:#B8B5AF">© 2026 Ankit Raj</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu toggle
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('navMenu');
+  if (btn && menu){
+    btn.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+    menu.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){ menu.classList.remove('open'); btn.textContent = 'Menu'; }
+    });
+  }
+
+  // Hero fan: rotate on scroll
+  var fan = document.getElementById('fan');
+  if (fan && !reduce){
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      fan.style.transform = 'rotate(' + Math.min(y * 0.035, 24) + 'deg)';
+    }, { passive: true });
+  }
+
+  function countUp(el){
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var target = parseFloat(el.dataset.count);
+    var dec = String(el.dataset.count).indexOf('.') !== -1 ? 1 : 0;
+    var t0 = performance.now();
+    (function step(t){
+      var p = Math.min((t - t0) / 1400, 1);
+      var v = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  // Reduced motion / no IO: show everything and final counts immediately
+  if (reduce || !('IntersectionObserver' in window)){
+    document.querySelectorAll('[data-count]').forEach(function(c){
+      var dec = String(c.dataset.count).indexOf('.') !== -1 ? 1 : 0;
+      c.textContent = parseFloat(c.dataset.count).toFixed(dec);
+    });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      el.querySelectorAll('[data-count]').forEach(countUp);
+    });
+  }, { threshold: 0.15 });
+
+  setTimeout(function(){
+    var vh = window.innerHeight;
+    document.querySelectorAll('[data-reveal]').forEach(function(el, i){
+      if (el.getBoundingClientRect().top < vh * 0.9){
+        el.querySelectorAll('[data-count]').forEach(countUp);
+        return;
+      }
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(40px)';
+      el.style.transition = 'opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)';
+      el.style.transitionDelay = (i % 3) * 80 + 'ms';
+      io.observe(el);
+    });
+  }, 50);
+})();
+</script>
+</body>
+</html>
