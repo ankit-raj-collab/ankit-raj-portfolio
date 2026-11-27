@@ -147,7 +147,7 @@ a:hover{color:#E2533C}
       <div style="position:absolute;left:50%;top:clamp(40px,5vw,60px);width:clamp(130px,17vw,230px);aspect-ratio:3/4;transform-origin:50% 250%;animation:fan3 1.2s .8s cubic-bezier(.2,.8,.2,1) both">
         <div class="fan-card" style="width:100%;height:100%;border-radius:18px;background:#F6F5F2;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.18);transition:transform .35s">
           <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Urban Mobility</span>
-          <span style="font-weight:900;font-stretch:125%;font-size:clamp(26px,3.4vw,44px);line-height:.9">R=<br>0.994</span>
+          <span style="font-weight:900;font-stretch:125%;font-size:clamp(26px,3.4vw,44px);line-height:.9">R²=<br>0.99</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase">demand forecast</span>
         </div>
       </div>
@@ -286,9 +286,9 @@ a:hover{color:#E2533C}
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Market simulator · Rust</span>
           <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">HFT-SimLab</h3>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-            <span>Limit-order-book engine at <strong style="color:#F3F2EF">8.6M events/sec</strong> on a <strong style="color:#F3F2EF">1.7GB</strong> dataset.</span>
-            <span>Verified across <strong style="color:#F3F2EF">26.6M events</strong>, <strong style="color:#F3F2EF">33 test suites</strong>.</span>
-            <span>Replay, latency and market-impact modules.</span>
+            <span>Zero-dependency Rust limit-order-book engine — <strong style="color:#F3F2EF">8.6M events/sec</strong>, a <strong style="color:#F3F2EF">1.7 GB</strong> day streamed in constant memory.</span>
+            <span>Level-for-level parity vs <strong style="color:#F3F2EF">hftbacktest</strong> across <strong style="color:#F3F2EF">26.6M events</strong>; 32 Rust tests + randomized soaks.</span>
+            <span>Calibrated fill, latency &amp; market-impact models, ablated against real data.</span>
           </div>
         </div>
       </article>
@@ -299,9 +299,9 @@ a:hover{color:#E2533C}
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Forecasting · ML</span>
           <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Urban Mobility Forecasting</h3>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-            <span>Grid-level taxi-demand models (RF, XGBoost, LSTM): <strong style="color:#F3F2EF">R=0.994</strong>, <strong style="color:#F3F2EF">RMSE=8.54</strong>.</span>
-            <span>Stress-testing framework exposing <strong style="color:#F3F2EF">+106%</strong> peak-demand errors.</span>
-            <span>Custom spatio-temporal GCN in PyTorch.</span>
+            <span>Two-city (Chicago + NYC) grid-level taxi-demand study — custom <strong style="color:#F3F2EF">ST-HAE</strong> temporal-attention model, <strong style="color:#F3F2EF">R²=0.99</strong>.</span>
+            <span>Beats RF, XGBoost, STGCN &amp; Graph WaveNet under an honest 5-seed ablation.</span>
+            <span>Robustness stress-test exposes <strong style="color:#F3F2EF">+481%</strong> error on peak demand that global R² hides — all with 95% bootstrap CIs.</span>
           </div>
         </div>
       </article>
@@ -309,12 +309,12 @@ a:hover{color:#E2533C}
       <article data-reveal="1" class="proj-card" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
         <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Butter — frame</div></div>
         <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">AI scoring engine</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">AI coaching platform · Django</span>
           <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Butter</h3>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-            <span>NLP pipeline → semantic embeddings → <strong style="color:#F3F2EF">psychometric traits</strong>.</span>
-            <span>Multi-provider LLM feature extraction with hierarchical scoring.</span>
-            <span><strong style="color:#F3F2EF">PostHog</strong> product analytics.</span>
+            <span>LLM scoring engine rating <strong style="color:#F3F2EF">60–80 skill facets</strong> across 9 domains into a staged profile.</span>
+            <span>Django + DRF backend (Postgres / Mongo / Redis); Groq LLM via a multi-provider abstraction.</span>
+            <span>Input + output <strong style="color:#F3F2EF">LLM safety guardrails</strong> on every surface; <strong style="color:#F3F2EF">PostHog</strong> analytics.</span>
           </div>
         </div>
       </article>
@@ -325,9 +325,9 @@ a:hover{color:#E2533C}
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system</span>
           <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-            <span>Swipe-based product discovery with a <strong style="color:#F3F2EF">nearest-neighbor AI search</strong> service.</span>
-            <span>Implicit-feedback modeling from swipe interactions.</span>
-            <span>Split transactional / recommendation architecture.</span>
+            <span>Swipe-first fashion discovery — <strong style="color:#F3F2EF">Expo 52 / React Native 0.76</strong>, TypeScript, file-based routing.</span>
+            <span>Every swipe is an implicit preference signal feeding a real-time recommendation stream.</span>
+            <span>Category filtering + <strong style="color:#F3F2EF">EAS build &amp; OTA</strong> release pipeline (iOS + Android).</span>
           </div>
         </div>
       </article>
