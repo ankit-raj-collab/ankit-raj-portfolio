@@ -70,9 +70,9 @@ a:hover{color:#E2533C}
 .img-ph.dark{background:repeating-linear-gradient(45deg,#201F1D,#201F1D 11px,#191917 11px,#191917 22px);color:#6E6B66}
 
 /* ---- Drippit: clickable cover + screen-designs lightbox ---- */
-.drippit-open{transition:filter .3s}
-.drippit-open:hover{filter:brightness(1.06)}
-.drippit-open:hover .drippit-badge{background:#E2533C;color:#121211;border-color:#E2533C}
+.open-gallery{transition:filter .3s}
+.open-gallery:hover{filter:brightness(1.06)}
+.open-gallery:hover .cover-badge{background:#E2533C;color:#121211;border-color:#E2533C}
 .lightbox[hidden]{display:none}
 .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px)}
 .lightbox-backdrop{position:absolute;inset:0;background:rgba(10,10,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -326,7 +326,11 @@ body.modal-open{overflow:hidden}
       </article>
 
       <article data-reveal="1" class="proj-card" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
-        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none"><div class="img-ph dark"><span class="gl">◦</span>Butter — frame</div></div>
+        <button type="button" class="open-gallery" data-modal="butter-modal" aria-haspopup="dialog" aria-controls="butter-modal" style="position:relative;width:100%;aspect-ratio:4/3;flex:none;border:0;padding:0;cursor:pointer;background:radial-gradient(130% 130% at 50% 6%,#2b2922 0%,#1C1C1A 62%);overflow:hidden;display:block">
+          <img src="assets/butter-home.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:116%;transform:translate(-50%,-50%) translateX(36%) rotate(7deg);border-radius:16px;box-shadow:0 16px 34px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.07)">
+          <img src="assets/butter-aidate.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:129%;transform:translate(-50%,-50%) translateX(-30%) rotate(-5deg);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);z-index:1">
+          <span class="cover-badge" style="position:absolute;z-index:2;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(18,18,17,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#F3F2EF;transition:all .2s">View 5 screens ↗</span>
+        </button>
         <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">AI coaching platform · Django</span>
           <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Butter</h3>
@@ -339,10 +343,10 @@ body.modal-open{overflow:hidden}
       </article>
 
       <article data-reveal="1" class="proj-card alt" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
-        <button type="button" class="drippit-open" aria-haspopup="dialog" aria-controls="drippit-modal" style="position:relative;width:100%;aspect-ratio:4/3;flex:none;border:0;padding:0;cursor:pointer;background:radial-gradient(130% 130% at 50% 6%,#2b2922 0%,#1C1C1A 62%);overflow:hidden;display:block">
+        <button type="button" class="open-gallery" data-modal="drippit-modal" aria-haspopup="dialog" aria-controls="drippit-modal" style="position:relative;width:100%;aspect-ratio:4/3;flex:none;border:0;padding:0;cursor:pointer;background:radial-gradient(130% 130% at 50% 6%,#2b2922 0%,#1C1C1A 62%);overflow:hidden;display:block">
           <img src="assets/drippit-grid.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:116%;transform:translate(-50%,-50%) translateX(36%) rotate(7deg);border-radius:16px;box-shadow:0 16px 34px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.07)">
           <img src="assets/drippit-swipe.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:129%;transform:translate(-50%,-50%) translateX(-30%) rotate(-5deg);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);z-index:1">
-          <span class="drippit-badge" style="position:absolute;z-index:2;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(18,18,17,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#F3F2EF;transition:all .2s">View 5 screens ↗</span>
+          <span class="cover-badge" style="position:absolute;z-index:2;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(18,18,17,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#F3F2EF;transition:all .2s">View 5 screens ↗</span>
         </button>
         <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system · Expo / RN</span>
@@ -521,19 +525,40 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
+<div id="butter-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Butter — screen designs" hidden>
+  <div class="lightbox-backdrop" data-close></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-head">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Butter · product design</span>
+        <strong style="font-weight:800;font-stretch:118%;font-size:clamp(20px,2.4vw,26px);text-transform:uppercase">Shipped app screens</strong>
+      </div>
+      <button type="button" class="lightbox-close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="lightbox-strip">
+      <figure><img src="assets/butter-landing.jpg" alt="Butter landing screen"><figcaption>01 · Landing</figcaption></figure>
+      <figure><img src="assets/butter-home.jpg" alt="Butter home — Talk to Butter"><figcaption>02 · Home</figcaption></figure>
+      <figure><img src="assets/butter-aidate.jpg" alt="Butter AI Date — practice a scene"><figcaption>03 · AI Date</figcaption></figure>
+      <figure><img src="assets/butter-rehearsals.jpg" alt="Butter Rehearsals — run a full date"><figcaption>04 · Rehearse</figcaption></figure>
+      <figure><img src="assets/butter-keyboard.jpg" alt="Butter Keyboard settings"><figcaption>05 · Keyboard</figcaption></figure>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Drippit screen-designs lightbox
-  var dModal = document.getElementById('drippit-modal');
-  if (dModal){
-    var openDrippit = function(){ dModal.hidden = false; document.body.classList.add('modal-open'); var c = dModal.querySelector('.lightbox-close'); if (c) c.focus(); };
-    var closeDrippit = function(){ dModal.hidden = true; document.body.classList.remove('modal-open'); };
-    document.querySelectorAll('.drippit-open').forEach(function(b){ b.addEventListener('click', openDrippit); });
-    dModal.addEventListener('click', function(e){ if (e.target.hasAttribute('data-close')) closeDrippit(); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dModal.hidden) closeDrippit(); });
-  }
+  // Screen-design lightboxes (Drippit, Butter, …)
+  function openModal(m){ if (!m) return; m.hidden = false; document.body.classList.add('modal-open'); var c = m.querySelector('.lightbox-close'); if (c) c.focus(); }
+  function closeModal(m){ m.hidden = true; if (!document.querySelector('.lightbox:not([hidden])')) document.body.classList.remove('modal-open'); }
+  document.querySelectorAll('.open-gallery').forEach(function(b){
+    b.addEventListener('click', function(){ openModal(document.getElementById(b.getAttribute('data-modal'))); });
+  });
+  document.querySelectorAll('.lightbox').forEach(function(m){
+    m.addEventListener('click', function(e){ if (e.target.hasAttribute('data-close')) closeModal(m); });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ document.querySelectorAll('.lightbox:not([hidden])').forEach(closeModal); } });
 
   // Mobile menu toggle
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('navMenu');
