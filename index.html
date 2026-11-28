@@ -69,13 +69,24 @@ a:hover{color:#E2533C}
 .img-ph.light{background:repeating-linear-gradient(45deg,#F0EFEC,#F0EFEC 11px,#E9E8E4 11px,#E9E8E4 22px);color:#8A8781}
 .img-ph.dark{background:repeating-linear-gradient(45deg,#201F1D,#201F1D 11px,#191917 11px,#191917 22px);color:#6E6B66}
 
-/* ---- Drippit featured case card ---- */
-.proj-feature:hover{border-color:#E2533C}
-.phone-strip{display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;padding:clamp(20px,3vw,32px);scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.phone-strip figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;flex:none;scroll-snap-align:center}
-.phone-strip figcaption{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF}
-.phone{height:clamp(240px,30vw,340px);width:auto;display:block;border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px rgba(0,0,0,.45);background:#000;transition:transform .3s}
-.phone:hover{transform:translateY(-8px)}
+/* ---- Drippit: clickable cover + screen-designs lightbox ---- */
+.drippit-open{transition:filter .3s}
+.drippit-open:hover{filter:brightness(1.06)}
+.drippit-open:hover .drippit-badge{background:#E2533C;color:#121211;border-color:#E2533C}
+.lightbox[hidden]{display:none}
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px)}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(10,10,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lightbox-panel{position:relative;z-index:1;width:min(1100px,100%);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;gap:20px;background:#141412;border:1px solid #33322F;border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:lbIn .3s cubic-bezier(.2,.8,.2,1) both}
+.lightbox-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;color:#F3F2EF}
+.lightbox-close{all:unset;cursor:pointer;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:999px;border:1px solid #5A5853;color:#F3F2EF;font-size:15px;transition:all .2s}
+.lightbox-close:hover{background:#E2533C;border-color:#E2533C;color:#121211}
+.lightbox-strip{display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;overflow-y:hidden;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.lightbox-strip figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:center;flex:none;scroll-snap-align:center}
+.lightbox-strip figcaption{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF}
+.lightbox-strip img{height:min(64vh,520px);width:auto;display:block;border-radius:18px;border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.5);background:#000}
+@keyframes lbIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lightbox-panel{animation:none}}
+body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -327,25 +338,20 @@ a:hover{color:#E2533C}
         </div>
       </article>
 
-      <article data-reveal="1" class="proj-feature" style="grid-column:1/-1;background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s">
-        <div style="padding:clamp(24px,3vw,36px) clamp(24px,3vw,36px) 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-          <div style="display:flex;flex-direction:column;gap:12px;max-width:640px;min-width:0">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system · Expo / React Native</span>
-            <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
-            <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-              <span>Swipe-first fashion discovery — <strong style="color:#F3F2EF">Expo 52 / React Native 0.76</strong>, TypeScript, file-based routing.</span>
-              <span>Every swipe is an implicit preference signal feeding a real-time recommendation stream, with a one-tap path from a look to <strong style="color:#F3F2EF">shoppable products</strong>.</span>
-              <span>Category filtering + <strong style="color:#F3F2EF">EAS build &amp; OTA</strong> release pipeline (iOS + Android).</span>
-            </div>
+      <article data-reveal="1" class="proj-card alt" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
+        <button type="button" class="drippit-open" aria-haspopup="dialog" aria-controls="drippit-modal" style="position:relative;width:100%;aspect-ratio:4/3;flex:none;border:0;padding:0;cursor:pointer;background:radial-gradient(130% 130% at 50% 6%,#2b2922 0%,#1C1C1A 62%);overflow:hidden;display:block">
+          <img src="assets/drippit-grid.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:116%;transform:translate(-50%,-50%) translateX(36%) rotate(7deg);border-radius:16px;box-shadow:0 16px 34px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.07)">
+          <img src="assets/drippit-swipe.jpg" alt="" loading="lazy" style="position:absolute;top:50%;left:50%;height:129%;transform:translate(-50%,-50%) translateX(-30%) rotate(-5deg);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);z-index:1">
+          <span class="drippit-badge" style="position:absolute;z-index:2;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(18,18,17,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#F3F2EF;transition:all .2s">View 5 screens ↗</span>
+        </button>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system · Expo / RN</span>
+          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+            <span>Swipe-first fashion discovery — <strong style="color:#F3F2EF">Expo 52 / React Native 0.76</strong>, TypeScript, file-based routing.</span>
+            <span>Every swipe is an implicit preference signal feeding a real-time recommendation stream.</span>
+            <span>Category filtering + <strong style="color:#F3F2EF">EAS build &amp; OTA</strong> pipeline — <strong style="color:#F3F2EF">tap the cover for the full flow</strong>.</span>
           </div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B8B5AF;white-space:nowrap">The flow · 5 screens →</span>
-        </div>
-        <div class="phone-strip">
-          <figure><img class="phone" src="assets/drippit-splash.jpg" alt="Drippit splash screen" loading="lazy"><figcaption>01 · Launch</figcaption></figure>
-          <figure><img class="phone" src="assets/drippit-login.jpg" alt="Drippit login — Swipe. Match. Slay." loading="lazy"><figcaption>02 · Login</figcaption></figure>
-          <figure><img class="phone" src="assets/drippit-grid.jpg" alt="Drippit onboarding grid" loading="lazy"><figcaption>03 · Onboard</figcaption></figure>
-          <figure><img class="phone" src="assets/drippit-swipe.jpg" alt="Drippit swipe to discover" loading="lazy"><figcaption>04 · Swipe</figcaption></figure>
-          <figure><img class="phone" src="assets/drippit-shop.jpg" alt="Drippit shop this curation" loading="lazy"><figcaption>05 · Shop</figcaption></figure>
         </div>
       </article>
 
@@ -495,9 +501,39 @@ a:hover{color:#E2533C}
 
 </div>
 
+<div id="drippit-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Drippit — screen designs" hidden>
+  <div class="lightbox-backdrop" data-close></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-head">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Drippit · product design</span>
+        <strong style="font-weight:800;font-stretch:118%;font-size:clamp(20px,2.4vw,26px);text-transform:uppercase">The 5-screen flow</strong>
+      </div>
+      <button type="button" class="lightbox-close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="lightbox-strip">
+      <figure><img src="assets/drippit-splash.jpg" alt="Drippit splash screen"><figcaption>01 · Launch</figcaption></figure>
+      <figure><img src="assets/drippit-login.jpg" alt="Drippit login — Swipe. Match. Slay."><figcaption>02 · Login</figcaption></figure>
+      <figure><img src="assets/drippit-grid.jpg" alt="Drippit onboarding grid"><figcaption>03 · Onboard</figcaption></figure>
+      <figure><img src="assets/drippit-swipe.jpg" alt="Drippit swipe to discover"><figcaption>04 · Swipe</figcaption></figure>
+      <figure><img src="assets/drippit-shop.jpg" alt="Drippit shop this curation"><figcaption>05 · Shop</figcaption></figure>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Drippit screen-designs lightbox
+  var dModal = document.getElementById('drippit-modal');
+  if (dModal){
+    var openDrippit = function(){ dModal.hidden = false; document.body.classList.add('modal-open'); var c = dModal.querySelector('.lightbox-close'); if (c) c.focus(); };
+    var closeDrippit = function(){ dModal.hidden = true; document.body.classList.remove('modal-open'); };
+    document.querySelectorAll('.drippit-open').forEach(function(b){ b.addEventListener('click', openDrippit); });
+    dModal.addEventListener('click', function(e){ if (e.target.hasAttribute('data-close')) closeDrippit(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !dModal.hidden) closeDrippit(); });
+  }
 
   // Mobile menu toggle
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('navMenu');
