@@ -68,6 +68,14 @@ a:hover{color:#E2533C}
 .img-ph .gl{font-size:22px;opacity:.55}
 .img-ph.light{background:repeating-linear-gradient(45deg,#F0EFEC,#F0EFEC 11px,#E9E8E4 11px,#E9E8E4 22px);color:#8A8781}
 .img-ph.dark{background:repeating-linear-gradient(45deg,#201F1D,#201F1D 11px,#191917 11px,#191917 22px);color:#6E6B66}
+
+/* ---- Drippit featured case card ---- */
+.proj-feature:hover{border-color:#E2533C}
+.phone-strip{display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;padding:clamp(20px,3vw,32px);scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.phone-strip figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;flex:none;scroll-snap-align:center}
+.phone-strip figcaption{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#B8B5AF}
+.phone{height:clamp(240px,30vw,340px);width:auto;display:block;border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px rgba(0,0,0,.45);background:#000;transition:transform .3s}
+.phone:hover{transform:translateY(-8px)}
 </style>
 </head>
 <body>
@@ -319,21 +327,25 @@ a:hover{color:#E2533C}
         </div>
       </article>
 
-      <article data-reveal="1" class="proj-card alt" style="background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s">
-        <div style="position:relative;width:100%;aspect-ratio:4/3;flex:none">
-          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(130% 130% at 50% 6%,#2b2922 0%,#1C1C1A 62%);overflow:hidden">
-            <img src="assets/drippit-grid.jpg" alt="Drippit onboarding grid screen" loading="lazy" style="height:116%;border-radius:16px;box-shadow:0 16px 34px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.07);transform:translateX(36%) rotate(7deg)">
-            <img src="assets/drippit-swipe.jpg" alt="Drippit swipe-to-discover screen" loading="lazy" style="height:129%;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);transform:translateX(-30%) rotate(-5deg);position:relative;z-index:2">
+      <article data-reveal="1" class="proj-feature" style="grid-column:1/-1;background:#1C1C1A;border:1px solid #33322F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s">
+        <div style="padding:clamp(24px,3vw,36px) clamp(24px,3vw,36px) 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:12px;max-width:640px;min-width:0">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system · Expo / React Native</span>
+            <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
+              <span>Swipe-first fashion discovery — <strong style="color:#F3F2EF">Expo 52 / React Native 0.76</strong>, TypeScript, file-based routing.</span>
+              <span>Every swipe is an implicit preference signal feeding a real-time recommendation stream, with a one-tap path from a look to <strong style="color:#F3F2EF">shoppable products</strong>.</span>
+              <span>Category filtering + <strong style="color:#F3F2EF">EAS build &amp; OTA</strong> release pipeline (iOS + Android).</span>
+            </div>
           </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B8B5AF;white-space:nowrap">The flow · 5 screens →</span>
         </div>
-        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E2533C">Recommendation system</span>
-          <h3 style="margin:0;font-weight:800;font-stretch:118%;font-size:24px;text-transform:uppercase">Drippit</h3>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#CFCCC6">
-            <span>Swipe-first fashion discovery — <strong style="color:#F3F2EF">Expo 52 / React Native 0.76</strong>, TypeScript, file-based routing.</span>
-            <span>Every swipe is an implicit preference signal feeding a real-time recommendation stream.</span>
-            <span>Category filtering + <strong style="color:#F3F2EF">EAS build &amp; OTA</strong> release pipeline (iOS + Android).</span>
-          </div>
+        <div class="phone-strip">
+          <figure><img class="phone" src="assets/drippit-splash.jpg" alt="Drippit splash screen" loading="lazy"><figcaption>01 · Launch</figcaption></figure>
+          <figure><img class="phone" src="assets/drippit-login.jpg" alt="Drippit login — Swipe. Match. Slay." loading="lazy"><figcaption>02 · Login</figcaption></figure>
+          <figure><img class="phone" src="assets/drippit-grid.jpg" alt="Drippit onboarding grid" loading="lazy"><figcaption>03 · Onboard</figcaption></figure>
+          <figure><img class="phone" src="assets/drippit-swipe.jpg" alt="Drippit swipe to discover" loading="lazy"><figcaption>04 · Swipe</figcaption></figure>
+          <figure><img class="phone" src="assets/drippit-shop.jpg" alt="Drippit shop this curation" loading="lazy"><figcaption>05 · Shop</figcaption></figure>
         </div>
       </article>
 
